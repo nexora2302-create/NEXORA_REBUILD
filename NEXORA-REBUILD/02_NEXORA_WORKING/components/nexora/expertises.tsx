@@ -190,8 +190,8 @@ const CARDS: { x: Expertise; viz: () => React.JSX.Element; tone: string }[] = [
 
 export function Expertises() {
   return (
-    <section id="expertises" aria-labelledby="expertises-title" className="relative px-4 py-28 md:px-8 md:py-36">
-      <Reveal className="mb-12 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
+    <section id="expertises" aria-labelledby="expertises-title" className="relative px-4 pt-24 md:px-8 md:pt-32 lg:py-36">
+      <Reveal className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
         <h2 id="expertises-title" className="t-section md:col-span-12">
           <SplitWords text="Trois métiers," />
           <br className="hidden md:block" />
@@ -202,10 +202,43 @@ export function Expertises() {
         </p>
       </Reveal>
 
-      {/* Cartes empilées : chaque métier glisse sur le précédent, qui recule et s'assombrit. */}
+      {/* Mobile : trois bandes pleine largeur ; le grand mot glisse de côté au fil du scroll. */}
+      <div className="-mx-4 md:-mx-8 lg:hidden">
+        {CARDS.map(({ x, viz: Viz, tone }, i) => (
+          <Reveal key={x.word} as="article" threshold={0.05} data-sp="" className={`xp-band relative overflow-hidden pb-12 pt-6 ${tone === 'bg-card' ? 'border-t border-line' : tone}`}>
+            <p aria-hidden className="xp-word font-wide whitespace-nowrap text-[min(27vw,12rem)] font-bold leading-[0.9] tracking-[-0.04em]" style={{ '--dir': i % 2 ? -1 : 1 } as React.CSSProperties}>
+              {x.word}
+              <span className="text-accent">.</span>
+            </p>
+            <div className="mt-6 px-4 md:px-8">
+              <h3 className="font-serif text-[2.6rem] font-normal leading-[0.95] text-accent">
+                <span className="sr-only">{x.word}. </span>
+                {x.title}
+              </h3>
+              <p className="mt-4 max-w-[34ch] text-[17px] leading-relaxed text-foreground/85">{fr(x.line)}</p>
+              <p className="xp-items mt-6 text-[15px] font-medium leading-[1.9]">
+                {x.items.map((it, k) => (
+                  <span key={it}>
+                    <span className="whitespace-nowrap">
+                      {it}
+                      {k < x.items.length - 1 && <span aria-hidden className="mx-2.5 text-accent">/</span>}
+                    </span>
+                    <wbr />
+                  </span>
+                ))}
+              </p>
+            </div>
+            <div className="xp-viz mx-4 mt-9 aspect-[16/10] md:mx-8 md:max-w-2xl overflow-hidden rounded-lg bg-[#0d0c0b]">
+              <Viz />
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      {/* Grand écran : cartes empilées, chaque métier glisse sur le précédent, qui recule et s'assombrit. */}
       <StackCards>
         {CARDS.map(({ x, viz: Viz, tone }, i) => (
-          <div key={x.word} data-stack={i} className="stack-item md:sticky" style={{ top: `calc(6.5rem + ${i * 1.5}rem)` }}>
+          <div key={x.word} data-stack={i} className="stack-item lg:sticky" style={{ top: `calc(6.5rem + ${i * 1.5}rem)` }}>
             <Reveal
               as="article"
               threshold={0.1}

@@ -6,6 +6,7 @@ import { Hero } from '@/components/nexora/hero'
 import { Manifesto } from '@/components/nexora/manifesto'
 import { Marquee } from '@/components/nexora/marquee'
 import { Method } from '@/components/nexora/method'
+import { ScrollDriver } from '@/components/nexora/scroll-driver'
 import { Work } from '@/components/nexora/work'
 
 export default function Page() {
@@ -26,6 +27,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <ScrollDriver />
     </>
   )
 }

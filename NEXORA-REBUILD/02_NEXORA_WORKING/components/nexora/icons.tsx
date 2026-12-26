@@ -48,3 +48,22 @@ export function CloseIcon({ className }: P) {
     </svg>
   )
 }
+
+// Bulle de discussion avec combiné : WhatsApp, dessiné au même trait que les autres icônes.
+export function ChatIcon({ className }: P) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M2.4 13.6l.8-2.6A5.9 5.9 0 1 1 5.2 13z" />
+      <path d="M6 5.6c0 2.3 2.1 4.4 4.4 4.4l.8-1.1-1.4-.7-.6.6a3 3 0 0 1-2-2l.6-.6-.7-1.4z" />
+    </svg>
+  )
+}
+
+export function MailIcon({ className }: P) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
+      <path d="M2.5 4.5L8 8.5l5.5-4" />
+    </svg>
+  )
+}

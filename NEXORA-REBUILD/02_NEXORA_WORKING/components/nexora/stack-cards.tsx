@@ -13,7 +13,7 @@ export function StackCards({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = ref.current
     if (!root) return
-    const mq = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
+    const mq = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-stack]'))
     let raf = 0
 
@@ -56,7 +56,7 @@ export function StackCards({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div ref={ref} className="stack flex flex-col gap-4 md:gap-[12vh]">
+    <div ref={ref} className="stack hidden flex-col lg:flex lg:gap-[12vh]">
       {children}
     </div>
   )

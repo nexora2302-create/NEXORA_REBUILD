@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from './contact-info'
 import { ArrowIcon } from './icons'
 import { LocalTime } from './local-time'
 import { Logo } from './logo'
@@ -104,11 +105,11 @@ export function Header({ base = '' }: { base?: string }) {
         className={`fixed inset-x-0 top-0 z-40 transition-[background-color,color] duration-500 ease-[var(--ease-out-expo)] ${themeClass}`}
       >
         <div className={`grid grid-cols-12 items-center gap-4 px-4 md:px-8 transition-[height] duration-500 ease-[var(--ease-out-expo)] ${solid ? 'h-14' : 'h-16 md:h-20'}`}>
-          <a href={base || '#top'} className="col-span-6 inline-flex min-h-11 items-center md:col-span-3" aria-label="NEXORA Studio, accueil">
-            <Logo className="text-[0.95rem]" />
+          <a href={base || '#top'} className="col-span-6 inline-flex min-h-11 items-center lg:col-span-3" aria-label="NEXORA Studio, accueil">
+            <Logo compact className="text-[0.95rem]" />
           </a>
 
-          <nav aria-label="Navigation principale" className="hidden md:col-span-6 md:block">
+          <nav aria-label="Navigation principale" className="hidden lg:col-span-6 lg:block">
             <ul className="grid grid-cols-4 text-[15px] font-medium">
               {NAV.map((item) => {
                 const active = current === item.id
@@ -132,7 +133,7 @@ export function Header({ base = '' }: { base?: string }) {
             </ul>
           </nav>
 
-          <div className="col-span-6 flex items-center justify-end gap-2 md:col-span-3">
+          <div className="col-span-6 flex items-center justify-end gap-2 lg:col-span-3">
             <a
               href={contactHref}
               tabIndex={showCta ? undefined : -1}
@@ -141,19 +142,23 @@ export function Header({ base = '' }: { base?: string }) {
                 showCta ? 'opacity-100' : 'pointer-events-none translate-y-1 opacity-0'
               }`}
             >
-              <span className="md:hidden">Contact</span>
-              <span className="hidden md:inline">Démarrer un projet</span>
-              <ArrowIcon className="hidden size-3.5 md:block" />
+              <span className="lg:hidden">Contact</span>
+              <span className="hidden lg:inline">Démarrer un projet</span>
+              <ArrowIcon className="hidden size-3.5 lg:block" />
             </a>
             <button
               ref={openRef}
               type="button"
-              className="inline-flex min-h-11 min-w-11 items-center justify-end text-[15px] font-medium md:hidden"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-current/25 px-4 text-[14px] font-semibold transition-transform duration-150 ease-out active:scale-[0.96] lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen(true)}
             >
               Menu
+              <span aria-hidden className="flex w-3.5 flex-col gap-[3px]">
+                <span className="h-[1.5px] rounded-full bg-current" />
+                <span className="h-[1.5px] rounded-full bg-current" />
+              </span>
             </button>
           </div>
         </div>
@@ -166,12 +171,12 @@ export function Header({ base = '' }: { base?: string }) {
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="theme-signal fixed inset-0 z-[60] flex flex-col px-4 pb-8 md:hidden"
+        className="theme-signal fixed inset-0 z-[60] flex flex-col px-4 pb-8 md:px-8 lg:hidden"
         style={{ '--logo-x': '#0d0c0b' } as React.CSSProperties}
       >
         <div className="flex h-16 items-center justify-between">
-          <Logo className="text-[0.95rem]" />
-          <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="inline-flex min-h-11 min-w-11 items-center justify-end text-[15px] font-medium">
+          <Logo compact className="text-[0.95rem]" />
+          <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-full border border-current/30 px-4 text-[14px] font-semibold transition-transform duration-150 ease-out active:scale-[0.96]">
             Fermer
           </button>
         </div>
@@ -196,15 +201,20 @@ export function Header({ base = '' }: { base?: string }) {
                   className="block py-3"
                   style={open ? { animation: `word-swap 0.7s cubic-bezier(0.16,1,0.3,1) ${i * 60}ms both` } : undefined}
                 >
-                  <span className="font-wide text-[9.5vw] font-bold leading-[0.98] tracking-[-0.02em]">{item.label}</span>
+                  <span className="font-wide text-[min(9.5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.02em]">{item.label}</span>
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <a href="mailto:bonjour@nexora.bj" className="mt-8 inline-flex min-h-11 items-center font-display text-xl font-semibold tracking-[-0.02em]">
-          bonjour@nexora.bj
-        </a>
+        <div className="mt-8 grid gap-1 text-[15px] font-medium">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-between tabular-nums">
+            WhatsApp <span>{WHATSAPP_DISPLAY}</span>
+          </a>
+          <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center justify-between">
+            E-mail <span>{EMAIL}</span>
+          </a>
+        </div>
       </div>
     </>
   )

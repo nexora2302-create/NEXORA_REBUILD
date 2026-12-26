@@ -86,7 +86,7 @@ export function Hero() {
       {/* Le mot, serré comme le logo ; la sculpture 3D tient la place du X. Il s'écarte au scroll. */}
       <h1
         aria-label="NEXORA Studio"
-        className="t-wordmark absolute inset-x-0 top-[33svh] z-0 flex -translate-y-1/2 flex-col items-center gap-[0.07em] px-4 md:top-[40%] md:flex-row md:justify-center md:gap-0 md:px-8 [@media(max-height:560px)]:top-[34%] [@media(max-height:560px)]:flex-row"
+        className="t-wordmark relative z-0 mt-[max(6.5rem,calc(50svh-16rem))] flex flex-col items-center gap-[0.07em] px-4 pb-[0.62em] md:absolute md:inset-x-0 md:top-[40%] md:mt-0 md:-translate-y-1/2 md:flex-row md:justify-center md:gap-0 md:px-8 md:pb-0 [@media(max-height:560px)]:mt-20 [@media(max-height:560px)]:flex-row [@media(max-height:560px)]:pb-0 md:[@media(max-height:560px)]:top-[34%]"
       >
         {[LETTERS.slice(0, 3), LETTERS.slice(3)].map((group, g) => (
           <span key={g} aria-hidden className={`flex ${g === 1 ? 'relative' : ''}`}>
@@ -134,10 +134,11 @@ export function Hero() {
           {g === 1 && (
             <span
               aria-hidden
-              className="pointer-events-none absolute right-[0.02em] top-[0.52em] z-20 block"
+              className="pointer-events-none absolute right-[0.02em] top-[calc(100%+0.02em)] z-20 block md:top-[0.52em] [@media(max-height:560px)]:top-[0.52em]"
               style={{ transform: 'translate3d(calc(var(--p) * 16vw), 0, 0)' }}
             >
-              <span className="hero-studio block font-serif text-[0.86em] font-normal normal-case leading-[0.8] tracking-normal text-accent">Studio</span>
+              {/* Mobile : « Studio » a sa propre ligne sous ORA, calé à droite. Grand écran : il recouvre le bas du mot, comme le logo. */}
+              <span className="hero-studio block font-serif text-[0.62em] font-normal normal-case leading-[0.8] tracking-normal text-accent md:text-[0.86em] [@media(max-height:560px)]:text-[0.86em]">Studio</span>
             </span>
           )}
           </span>
@@ -145,7 +146,7 @@ export function Hero() {
       </h1>
 
       <div
-        className="relative z-20 mt-auto grid grid-cols-1 gap-8 px-4 pb-6 md:grid-cols-12 md:items-end md:px-8 md:pb-8"
+        className="relative z-20 mt-auto grid grid-cols-1 gap-7 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-8 md:grid-cols-12 md:items-end md:px-8 md:pb-8 md:pt-0"
         style={{ transform: 'translate3d(0, calc(var(--p) * -6vh), 0)', opacity: 'calc(1 - var(--p) * 1.2)' }}
       >
         <div className="md:col-span-5">
@@ -174,10 +175,10 @@ export function Hero() {
           </div>
         </div>
         <div className="fade-in md:col-span-4 md:col-start-9 lg:col-span-3 lg:col-start-10" style={{ '--delay': '1200ms' } as React.CSSProperties}>
-          <p className="max-w-[22rem] text-[16px] leading-relaxed text-foreground/85 md:text-[17px]">
+          <p className="max-w-[22rem] text-[16px] leading-relaxed text-foreground/85 max-md:hidden md:text-[17px]">
             Studio créatif à Cotonou. Identité, motion design et sites web, pensés ensemble pour les marques du Bénin, d’Afrique et d’ailleurs.
           </p>
-          <p className="mt-5 flex items-center gap-2 text-[14px] text-foreground/70 md:mt-6 md:text-[15px]">
+          <p className="flex items-center gap-2 text-[14px] text-foreground/70 md:mt-6 md:text-[15px]">
             <span aria-hidden className="live-dot size-1.5 rounded-full bg-accent" />
             Cotonou, Bénin · <LocalTime />
           </p>

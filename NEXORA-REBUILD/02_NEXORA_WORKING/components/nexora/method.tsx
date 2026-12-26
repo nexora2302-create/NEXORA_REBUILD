@@ -56,8 +56,8 @@ export function Method() {
   }
 
   return (
-    <section id="methode" data-header="paper" aria-labelledby="methode-title" className="theme-paper relative px-4 py-28 md:px-8 md:py-36">
-      <Reveal className="mb-12 grid gap-6 md:mb-16 md:grid-cols-12 md:items-end">
+    <section id="methode" data-header="paper" aria-labelledby="methode-title" className="theme-paper relative px-4 py-24 md:px-8 md:py-36">
+      <Reveal className="mb-14 grid gap-6 md:mb-16 md:grid-cols-12 md:items-end">
         <h2 id="methode-title" className="t-section md:col-span-8">
           <SplitWords text="Du brief" />
           <br />
@@ -68,9 +68,33 @@ export function Method() {
         </p>
       </Reveal>
 
+      {/* Mobile : une frise ; le trait braise se dessine au scroll et chaque étape s'allume en passant. */}
+      <ol data-sp="" className="mt-route relative max-w-2xl lg:hidden">
+        <span aria-hidden className="absolute bottom-10 left-[15px] top-3 w-px bg-line">
+          <span className="mt-route-fill absolute inset-0 origin-top bg-accent" />
+        </span>
+        {STEPS.map((s, i) => (
+          <li key={s.title} data-sp="" className="mt-step relative grid grid-cols-[32px_1fr] gap-x-5 pb-14 last:pb-2">
+            <span aria-hidden className="relative z-10 mt-1 grid size-8 place-items-center rounded-full border border-line bg-background text-[13px] font-semibold tabular-nums">
+              <span className="mt-step-dot absolute inset-0 rounded-full bg-accent" />
+              <span className="relative mt-step-num">{i + 1}</span>
+            </span>
+            <div>
+              <h3 className="font-wide text-[2.2rem] font-bold leading-none tracking-[-0.03em]">
+                <span className="sr-only">Étape {i + 1}, </span>
+                {s.title}
+                <span className="text-accent">.</span>
+              </h3>
+              <p className="mt-4 text-[17px] leading-relaxed">{fr(s.text)}</p>
+              <p className="mt-4 text-[14px] font-medium text-muted-foreground">{s.out.join(', ')}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
       <ol
         ref={listRef}
-        className="flex flex-col gap-3 lg:h-[min(68svh,600px)] lg:min-h-[480px] lg:flex-row"
+        className="hidden flex-col gap-3 lg:flex lg:h-[min(68svh,600px)] lg:min-h-[480px] lg:flex-row"
         style={{ '--dur': `${DURATION}ms` } as React.CSSProperties}
       >
         {STEPS.map((s, i) => {

@@ -63,7 +63,7 @@ export function Manifesto() {
   const total = TOKENS.length
 
   return (
-    <section id="studio" data-header="paper" aria-labelledby="studio-title" className="theme-paper relative px-4 py-28 md:px-8 md:py-40">
+    <section id="studio" data-header="paper" aria-labelledby="studio-title" className="theme-paper relative px-4 py-24 md:px-8 md:py-40">
       <Reveal className="grid gap-8 md:grid-cols-12 md:items-end">
         <h2 id="studio-title" className="t-section md:col-span-12">
           <SplitWords text="Né à Cotonou," />
@@ -77,7 +77,7 @@ export function Manifesto() {
 
       <p
         ref={ref}
-        className="font-wide mt-20 text-[clamp(1.7rem,3.6vw,3.7rem)] font-bold leading-[1.1] tracking-[-0.02em] md:mt-32"
+        className="font-wide mt-16 text-[clamp(1.7rem,3.6vw,3.7rem)] font-bold leading-[1.1] tracking-[-0.02em] md:mt-32"
         style={{ '--p': 0 } as React.CSSProperties}
       >
         {TOKENS.map((tok, i) => {
@@ -97,10 +97,13 @@ export function Manifesto() {
         })}
       </p>
 
-      <Reveal as="ul" className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-3 lg:gap-8">
+      <Reveal as="ul" className="mt-16 grid gap-10 max-md:divide-y max-md:divide-line max-md:gap-0 md:mt-28 lg:grid-cols-3 lg:gap-8">
         {PRINCIPLES.map((p, i) => (
-          <li key={p.title} className="rv-up" style={{ '--i': i } as React.CSSProperties}>
-            <h3 className="font-wide text-[1.6rem] font-bold leading-[1.04] tracking-[-0.02em] md:text-[1.85rem]">{fr(p.title)}</h3>
+          <li key={p.title} className="rv-up max-md:py-8 max-md:first:pt-0" style={{ '--i': i } as React.CSSProperties}>
+            <h3 data-sp="" className="ink relative font-wide text-[1.85rem] font-bold leading-[1.04] tracking-[-0.02em] md:text-[1.85rem]">
+              <span className="ink-base block">{fr(p.title)}</span>
+              <span aria-hidden className="ink-fill absolute inset-0 hidden">{fr(p.title)}</span>
+            </h3>
             <p className="mt-4 max-w-sm text-[17px] leading-relaxed">{fr(p.text)}</p>
           </li>
         ))}

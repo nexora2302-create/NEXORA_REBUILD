@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import { fr } from './fr'
+import { EMAIL } from './contact-info'
 import { ArrowIcon } from './icons'
 
-const EMAIL = 'bonjour@nexora.bj'
 // Service d'envoi (Formspree, Basin, etc.) : renseigner l'URL dans NEXT_PUBLIC_FORM_ENDPOINT.
 // Sans URL, le formulaire prépare un e-mail dans la messagerie du visiteur.
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT

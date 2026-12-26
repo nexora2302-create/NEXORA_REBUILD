@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Archivo, JetBrains_Mono, Mr_Dafoe, Unbounded } from 'next/font/google'
+import { EMAIL, WHATSAPP_DISPLAY } from '@/components/nexora/contact-info'
 import { FAQ_ITEMS } from '@/components/nexora/faq'
 import './globals.css'
 
@@ -34,7 +35,8 @@ const jsonLd = {
       '@type': 'Organization',
       name: 'NEXORA Studio',
       url: SITE_URL,
-      email: 'bonjour@nexora.bj',
+      email: EMAIL,
+      telephone: WHATSAPP_DISPLAY,
       description: DESCRIPTION,
       address: { '@type': 'PostalAddress', addressLocality: 'Cotonou', addressCountry: 'BJ' },
     },

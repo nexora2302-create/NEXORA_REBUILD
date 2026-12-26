@@ -1,6 +1,6 @@
 # Mémoire du projet NEXORA
 
-Fichier de contexte pour les sessions Claude. Mis à jour le 26 novembre 2026.
+Fichier de contexte pour les sessions Claude. Mis à jour le 26 décembre 2026.
 
 ## Le studio
 
@@ -90,6 +90,14 @@ Fichier de contexte pour les sessions Claude. Mis à jour le 26 novembre 2026.
 - Site : `components/nexora/logo.tsx` (tracés), polices dans `app/layout.tsx` (Archivo pour le texte, Unbounded pour les titres via `--font-unbounded`, Mr Dafoe pour les accents via `font-serif`), utilitaires `t-section`, `t-card`, `t-lead`, `t-wordmark`, `t-lead-hero`, `font-wide` passés en Unbounded dans `app/globals.css`, graisses allégées (700). Hero : sculpture 3D du X **gardée**, E redessiné (`HeroE`), « Studio » manuscrit qui s'écrit après les lettres (`.hero-studio`). Accents (mot qui change, titres d'expertises, « Mettons-le en mouvement. ») en Mr Dafoe sans italique ; adresses e-mail en Unbounded. Nom « NEXORA Studio » dans les métadonnées, le pied de page, les aria-label, la page Réalisations.
 - Vérifié à 390, 1024, 1440, 1920 px. Poussé sur `main` le 26 nov. 2026 à la demande de l'utilisateur (commit 0f36463). Catalogue passé en NEXORA Studio ; projet « NEXORA Studio » de la page Réalisations refait (affiche `nexora-affiche-v2.webp`, vidéo `site-nexora-v2.mp4`). L'utilisateur valide cette DA (« on garde cette DA-là »). « nexora.studio » est pris par une agence au Kosovo : l'utilisateur juge que ce n'est pas grave (26 nov. 2026), ne plus insister.
 - Brand book v2 (26 nov. 2026) : `NEXORA-BRAND/01-BRAND-BOOK/NEXORA-Studio-Brand-Book-v2.pdf` (25 pages 16:9) et `.md` ; v1 dans `archive-v1/`. Sources `01-BRAND-BOOK/sources-v2/` : `assets.py` + `raster.js` (logos SVG/PNG et favicons dans `02-LOGO-BRAND-ASSETS`), `bb.py` + `bb.css` + `pdf.js` (PDF), `planches.js` (PNG dans `03-COLOR-PALETTE-TYPOGRAPHY`). Tokens v2 dans `05-DESIGN-TOKENS-SOURCE-FILES` (v1 archivée), Design System passé en v2.0. Règles clés : Unbounded 600/700 (jamais 900), Mr Dafoe un à quatre mots, une fois par composition, à plat, jamais en capitales ; sur os, « Studio » en braise profonde ; sur braise, tout en encre (Studio os seulement en grand format) ; zone libre = moitié de la hauteur des capitales ; taille min. 120 px / 30 mm, en dessous symbole N + S.
+
+## Refonte mobile et coordonnées (26 déc. 2026, branche de travail)
+
+- Coordonnées données par l'utilisateur : e-mail **nexora2302@gmail.com**, WhatsApp **+229 01 51 33 74 15** (lien wa.me/2290151337415, format béninois à 10 chiffres). Une seule source : `components/nexora/contact-info.ts`. L'ancienne adresse bonjour@nexora.bj est retirée partout.
+- Mobile et tablette (< 1024 px) repensés à part, la version PC (≥ 1024 px) est inchangée sauf le bloc contact (boutons WhatsApp et e-mail) et le pied de page.
+- Un geste de scroll différent par section, piloté par `scroll-driver.tsx` (variables `--sp` et `--sl`, effets dans `globals.css`, bloc « Mobile et tablette ») : hero avec « Studio » sur sa propre ligne sous ORA ; bandeau qui suit la vitesse et le sens du scroll ; principes du Studio qui se remplissent d'encre ; expertises en bandes pleine largeur dont le grand mot glisse et dont le visuel s'ouvre depuis le centre ; réalisations : zoom gardé ; méthode en frise dont le trait braise se dessine ; contact dont l'aplat braise s'élargit jusqu'aux bords.
+- Plus de cartes ni de pastilles sur mobile. Logo compact (« Studio » descendu sous la ligne de base) dans la barre et le pied de page sur mobile. Bouton Menu en pastille, menu plein écran jusqu'à 1023 px.
+- Skills « taste » et « Kowalski » demandés par l'utilisateur : non installés dans la session ; principes appliqués de mémoire (retour tactile au toucher, courbes de sortie, durées courtes).
 
 ## Drive (26 nov. 2026)
 
