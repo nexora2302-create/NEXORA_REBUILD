@@ -99,6 +99,10 @@ Fichier de contexte pour les sessions Claude. Mis à jour le 26 décembre 2026.
 - Plus de cartes ni de pastilles sur mobile. Logo compact (« Studio » descendu sous la ligne de base) dans la barre et le pied de page sur mobile. Bouton Menu en pastille, menu plein écran jusqu'à 1023 px.
 - Skills « taste » et « Kowalski » demandés par l'utilisateur : non installés dans la session ; principes appliqués de mémoire (retour tactile au toucher, courbes de sortie, durées courtes).
 
+## Méthode web (27 déc. 2026)
+
+- Skill **website-crafter** (notre façon de faire un site, réunit frontend-design, impeccable, taste et Emil Kowalski, avec les leçons de NEXORA, AGIS, EDS, Conférence Périnatalité, STARFLOW) : dépôt privé `nexora2302-create/motion-design-brain`, dossier `.claude/skills/website-crafter`, branche `website-crafter` (pas encore sur `main`). Le charger pour tout travail sur le site.
+
 ## Drive (26 nov. 2026)
 
 - Dossier racine « NEXORA — BRAND IDENTITY & DESIGN SYSTEM » (id 1439xiZDyyL_XJ0e1h79ZCx19vn7u9tWJ), privé : seul le compte de l'utilisateur y a accès (vérifié le 26 nov. 2026), rien n'est partagé avec les associés.
