@@ -99,9 +99,10 @@ Fichier de contexte pour les sessions Claude. Mis à jour le 26 décembre 2026.
 - Plus de cartes ni de pastilles sur mobile. Logo compact (« Studio » descendu sous la ligne de base) dans la barre et le pied de page sur mobile. Bouton Menu en pastille, menu plein écran jusqu'à 1023 px.
 - Skills « taste » et « Kowalski » demandés par l'utilisateur : non installés dans la session ; principes appliqués de mémoire (retour tactile au toucher, courbes de sortie, durées courtes).
 
-## Méthode web (27 déc. 2026)
+## Méthode web (27 déc. 2026, liaison le 28 déc. 2026)
 
-- Skill **website-crafter** (notre façon de faire un site, réunit frontend-design, impeccable, taste et Emil Kowalski, avec les leçons de NEXORA, AGIS, EDS, Conférence Périnatalité, STARFLOW) : dépôt privé `nexora2302-create/motion-design-brain`, dossier `.claude/skills/website-crafter`, branche `website-crafter` (pas encore sur `main`). Le charger pour tout travail sur le site.
+- Skill **website-crafter** (notre façon de faire un site, réunit frontend-design, impeccable, taste et Emil Kowalski, avec les leçons de NEXORA, AGIS, EDS, Conférence Périnatalité, STARFLOW, SIN NUNU) : dépôt privé `nexora2302-create/motion-design-brain`, branche **`website-crafting-brain`**, dossier `.claude/skills/website-crafter` (ajouter le dépôt avec add_repo). Le charger pour tout travail sur le site.
+- **Liaison avec Crafting Brain (28 déc. 2026)** : cette discussion ne modifie pas le skill elle-même. Après chaque retour de l'utilisateur, livraison ou erreur corrigée qui apprend quelque chose de réutilisable, envoyer un brief à la discussion « Crafting Brain » (session_01JVKjy7ZmCQNM28z98YeuTg) avec l'outil send_message : titre « LEÇONS POUR LE SKILL (NEXORA) », puis en puces : ce que l'utilisateur a dit (mot pour mot si possible), la règle à retenir, l'erreur à ne plus refaire, où c'est visible dans le site. Quand Crafting Brain annonce que le skill a changé, relire le skill depuis la branche `website-crafting-brain`.
 
 ## Drive (26 nov. 2026)
 
